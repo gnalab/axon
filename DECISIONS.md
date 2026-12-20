@@ -34,6 +34,7 @@ To change one, change it here in the same commit, with the new reason.
 |---|---|
 | Dotfiles are linked by our own `dotfiles-sync` (core/home.nix), not home-manager's file management | Nix never reads `home/`; files are live links into the checkout, edited in place, no rebuild |
 | `dev` is pushed to Forgejo without review | daily work; the review sits at the merge into `main` |
+| The review bot merges into `main` fast-forward only (.forgejo/review.sh) | no merge commits: `main` holds the owner's commits as made, so the GitHub mirror credits the account; Forgejo's merge commits carry the merger's Forgejo address, which GitHub can't link. Needs the style allowed in the repo settings and `dev` never behind `main` |
 | core reads other hosts' `[forge] cache` key (core/nix.nix) | every host trusts the cluster's binary cache from its first build; the key is per host data, so it can't come from the feature lists alone |
 | Only `main` and `dev` reach the mirrors, and cluster repos take axon from GitHub (`github:gnalab/axon`) | the forge may sit on a tailnet behind a sign-in, which a host's first build and Renovate can't pass (Renovate gives nix GitHub tokens only); Forgejo's push mirrors are set in its UI, not here |
 | The public flake's `axon.root` is the sample cluster (modules/framework/_fixture), with placeholder keys and values | CI evaluates the modules the way a cluster repo does; `mkCluster` builds a cluster repo's flake from its own root, so no cluster sees the sample hosts |
