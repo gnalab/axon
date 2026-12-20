@@ -22,7 +22,7 @@ Working on it with an assistant: [AGENTS.md](AGENTS.md); choices that are delibe
 
 ```sh
 mkdir axon-hosts && cd axon-hosts
-nix flake init -t github:KannyeEast/axon#cluster && git init -b main && git add --intent-to-add .
+nix flake init -t github:gnalab/axon#cluster && git init -b main && git add --intent-to-add .
 nix run .#install -- -r root@<address>  # another machine over SSH, through nixos-anywhere
 nix run .#install                       # this machine, booted from the NixOS installer
 ```
@@ -60,7 +60,7 @@ jq -Rs . ~/age.key | sops set --value-stdin hosts/<host>/secrets.json '["user"][
 ```
 
 Then switch with the new framework (`just dev <axon checkout or flake reference>`, such as
-`github:KannyeEast/axon/dev`; the old one can't open the file now, so until the cluster's `axon`
+`github:gnalab/axon/dev`; the old one can't open the file now, so until the cluster's `axon`
 input moves, only that way), delete `~/age.key`, and commit and push. Git history keeps the old file, which the old keys still open: change the values that matter.
 
 ## Working on axon
@@ -74,5 +74,5 @@ just pr  # open the pull request from dev into main
 ## A new project
 
 ```sh
-nix flake init -t github:KannyeEast/axon#devshell && direnv allow
+nix flake init -t github:gnalab/axon#devshell && direnv allow
 ```

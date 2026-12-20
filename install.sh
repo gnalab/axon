@@ -1990,7 +1990,7 @@ main() {
   if [[ ! -f $FLAKE/flake.nix ]] \
       || [[ $(F="$FLAKE/flake.nix" nixx eval --impure --expr '(import (/. + builtins.getEnv "F")).inputs ? axon') != true ]]; then
     echo "install.sh: $FLAKE: no flake.nix with an axon input; run it in a cluster repo" >&2
-    echo "(nix flake init -t github:KannyeEast/axon#cluster) or pass --repo DIR" >&2
+    echo "(nix flake init -t github:gnalab/axon#cluster) or pass --repo DIR" >&2
     exit 1
   fi
   local top

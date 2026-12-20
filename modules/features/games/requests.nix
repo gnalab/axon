@@ -1,7 +1,7 @@
 # Questarr at game-requests.<domain>: requests games, searches the indexers and fetches them through qBittorrent.
 # Reach: tailnet, the gateway's login and Questarr's own.
 # In its UI only: its links to the indexers and qBittorrent, import and release-profile settings and requests, in its state folder, backed up.
-# By hand: in its settings, Library Root /server/games/staging, Transfer Mode Copy, Naming Pattern `{Title} ({Year})`, auto-delete after import.
+# By hand: in its settings, Library Root /server/games/staging, Transfer Mode Copy, Naming Pattern `{Platform}/{Title} ({Year})`, auto-delete after import.
 { lib, ... }:
 {
   flake.modules.nixos.games =

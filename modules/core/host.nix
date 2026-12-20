@@ -93,7 +93,7 @@ in
           };
           email = mkOption {
             type = types.str;
-            description = "Git identity and certificate contact.";
+            description = "Git identity: author and committer of commits.";
           };
           key = mkOption {
             type = types.str;

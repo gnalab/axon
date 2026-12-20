@@ -2,7 +2,7 @@
   description = "The cluster's hosts, built with axon";
 
   inputs = {
-    axon.url = "github:KannyeEast/axon";
+    axon.url = "github:gnalab/axon";
     # `--inputs-from .` (the justfile, the installer) takes the framework's nixpkgs
     nixpkgs.follows = "axon/nixpkgs";
   };

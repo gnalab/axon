@@ -11,7 +11,6 @@
         host
         hostsWith
         reach
-        user
         ;
       inherit (config.axon.registry.gateway.metrics.caddy) port;
 
@@ -75,7 +74,6 @@
 
       security.acme = {
         acceptTerms = true;
-        defaults.email = user.email;
         certs.${domain} = {
           inherit domain;
           extraDomainNames = [ "*.${domain}" ];

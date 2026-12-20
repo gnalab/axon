@@ -161,13 +161,13 @@
       "locked": {
         "lastModified": 1797548507,
         "narHash": "sha256-FUHzz2LMWn+7W6NXY1w0ziwLzYrWnSnEaKOIbjzHkNk=",
-        "owner": "KannyeEast",
+        "owner": "gnalab",
         "repo": "myelin",
         "rev": "a0e279292b68ef0a2b9aa6630cb80fc327b6cb65",
         "type": "github"
       },
       "original": {
-        "owner": "KannyeEast",
+        "owner": "gnalab",
         "repo": "myelin",
         "type": "github"
       }
