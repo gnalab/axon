@@ -1,13 +1,13 @@
 # Cluster
 
-The machines of one cluster, built with [axon](https://github.com/KannyeEast/axon):
+The machines of one cluster, built with [axon](https://github.com/gnalab/axon):
 `hosts/<name>/` is one machine (`host.toml`, `facter.json`, `secrets.json`, its own dotfiles in
 `home/`), `cluster.toml` how the machines relate, `home/` the dotfiles every host uses.
 
 ## Start
 
 ```sh
-nix flake init -t github:KannyeEast/axon#cluster && git init -b main && git add --intent-to-add .
+nix flake init -t github:gnalab/axon#cluster && git init -b main && git add --intent-to-add .
 nix run .#install        # this machine, booted from the NixOS installer
 nix run .#install -- -r  # another machine, over SSH
 ```

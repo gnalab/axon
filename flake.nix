@@ -47,7 +47,7 @@
 
     # desktop shell
     myelin = {
-      url = "github:KannyeEast/myelin";
+      url = "github:gnalab/myelin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
