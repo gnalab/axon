@@ -50,10 +50,10 @@ share_remotes() {
       [ ! -e \"\$f\" ] || git config -f \"\$HOME/sessions/.gitconfig\" 'includeIf.gitdir:~/sessions/$name/.path' \"\$f\""
 }
 # on the server, in the session's folder (windows start there); "=": exact, or `axon` finds `axon-docs`
-chat="tmux new-window -t '=$name:' -n claude 'sandbox claude --rc'"
+chat="tmux new-window -t '=$name:' -n claude -c \"\$HOME/$remote\" 'sandbox claude --rc'"
 open="tmux has-session -t '=$name' 2>/dev/null || {
-  tmux new-session -d -s '$name' -n claude 'sandbox claude --rc' &&
-  tmux split-window -d -v -l 5 -t '=$name:claude' 'command -v lazygit >/dev/null && lazygit; exec \$SHELL'; }"
+  tmux new-session -d -s '$name' -n claude -c \"\$HOME/$remote\" 'sandbox claude --rc' &&
+  tmux split-window -d -v -l 5 -t '=$name:claude' -c \"\$HOME/$remote\" 'command -v lazygit >/dev/null && lazygit; exec \$SHELL'; }"
 on_server() {
   exec ssh -t "$server" "cd \"\$HOME/$remote\" && { $1; } && exec tmux attach -t '=$name'"
 }
