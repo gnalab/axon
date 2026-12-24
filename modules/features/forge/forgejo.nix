@@ -53,6 +53,20 @@
           };
         };
       };
+      # git over SSH logs in as forgejo every few seconds; with a user manager for each login, a
+      # switch meets one that is stopping, fails its user activation and deploy-rs rolls back
+      security.pam.services.sshd.rules.session.forgejo = {
+        order = config.security.pam.services.sshd.rules.session.systemd.order - 1;
+        # success skips the next rule, pam_systemd
+        control = "[success=1 default=ignore]";
+        modulePath = "${config.security.pam.package}/lib/security/pam_succeed_if.so";
+        args = [
+          "user"
+          "="
+          cfg.user
+          "quiet"
+        ];
+      };
 
       # ── program ────────
       # the admin command line
