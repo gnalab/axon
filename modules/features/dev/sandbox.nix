@@ -76,7 +76,11 @@
       };
     in
     {
-      environment.systemPackages = [ sandbox ];
+      environment.systemPackages = [
+        sandbox
+        # the agents' folder (claude-dir) brings scripts that start with #!/usr/bin/env python3
+        pkgs.python3
+      ];
 
       # without lingering the user's daemon, and a sandbox in tmux, ends with the last SSH session
       users.users.${config.axon.user.name}.linger = lib.mkIf (config.axon.host.class == "server") true;
