@@ -1,5 +1,5 @@
-# `sandbox` opens a rootless Docker container that sees the current folder, its tools' dotfiles
-# (read-only) and the keys in ~/.config/sandbox/secrets.env; not ~, not the SSH keys.
+# `sandbox` opens a rootless Docker container that sees the current folder, its tools' dotfiles (read-only) and from
+# ~/.config/sandbox/: keys (secrets.env), the agents' files (claude-dir), extra folders (mounts); not ~, not the SSH keys.
 { lib, ... }:
 {
   flake.modules.nixos.dev =
