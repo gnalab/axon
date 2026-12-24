@@ -30,6 +30,9 @@ mirror() {
 mirror "$config/claude" /home/sandbox/.claude
 # the status line Claude Code runs keeps its own place
 mirror "$config/ccstatusline" /home/sandbox/.config/ccstatusline
+# git's global ignore only: its config would sign commits with a key that isn't in here
+[ -e "$config/git/ignore" ] \
+  && opts+=(--volume "$(readlink -f "$config/git/ignore"):/home/sandbox/.config/git/ignore:ro")
 
 # keys tools in here need (CONTEXT7_API_KEY=…), kept outside the dotfiles: they go public
 secrets="$config/sandbox/secrets.env"
