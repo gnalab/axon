@@ -49,11 +49,13 @@ share_remotes() {
       while read -r k v; do git config -f \"\$f\" --add \"\$k\" \"\$v\"; done
       [ ! -e \"\$f\" ] || git config -f \"\$HOME/sessions/.gitconfig\" 'includeIf.gitdir:~/sessions/$name/.path' \"\$f\""
 }
-# on the server, in the session's folder (windows start there); "=": exact, or `axon` finds `axon-docs`
-chat="tmux new-window -t '=$name:' -n claude -c \"\$HOME/$remote\" 'sandbox claude --rc'"
+# on the server, in the session's folder; "=": exact, or `axon` finds `axon-docs`. Each window goes there itself:
+# the folder tmux's server was started in may be deleted since, and then 3.7 to 3.8a open every window in that, despite -c
+go="cd \"\$HOME/$remote\" &&"
+chat="tmux new-window -t '=$name:' -n claude '$go sandbox claude --rc'"
 open="tmux has-session -t '=$name' 2>/dev/null || {
-  tmux new-session -d -s '$name' -n claude -c \"\$HOME/$remote\" 'sandbox claude --rc' &&
-  tmux split-window -d -v -l 5 -t '=$name:claude' -c \"\$HOME/$remote\" 'command -v lazygit >/dev/null && lazygit; exec \$SHELL'; }"
+  tmux new-session -d -s '$name' -n claude '$go sandbox claude --rc' &&
+  tmux split-window -d -v -l 5 -t '=$name:claude' '$go { command -v lazygit >/dev/null && lazygit; exec \$SHELL; }'; }"
 on_server() {
   exec ssh -t "$server" "cd \"\$HOME/$remote\" && { $1; } && exec tmux attach -t '=$name'"
 }
