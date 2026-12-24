@@ -406,9 +406,7 @@ commit, push and pull of the cluster repo.
 
 ## Boundaries
 
-**Never:** change the repository with git (`git add --intent-to-add` is the one exception; reading
-it with `status`, `log`, `diff`, `show`, `blame` or `rev-parse` is fine); run disko against an
-existing machine.
+**Never:** run disko against an existing machine.
 
 **Ask first:** new flake inputs, new features or classes.
 

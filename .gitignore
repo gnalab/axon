@@ -5,7 +5,4 @@ result-*
 *.DotSettings.user
 _inputs/
 *.bak
-.claude/*
-!.claude/settings.json
-!.claude/hookify.*.local.md
 __pycache__/
