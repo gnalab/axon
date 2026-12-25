@@ -90,6 +90,9 @@
           }:${toString config.services.prometheus.port}";
         };
       };
+      # n8n's build tool only; marked insecure, it stops n8n from evaluating. The line goes once
+      # n8n builds with a newer pnpm
+      nixpkgs.config.permittedInsecurePackages = [ "pnpm-11.27.0" ];
 
       # ── units ────────
       # on every start, or n8n keeps the workflows it started with; a failed import (-) doesn't stop it
