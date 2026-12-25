@@ -94,8 +94,9 @@ if [ "${1:-}" = claude ]; then
   args+=("${@:2}")
 fi
 
+# --init: tini as PID 1 reaps finished processes, which claude as PID 1 leaves as zombies
 # the host's store, read-only, and its daemon: builds share the host's cache
-exec docker run --rm -it \
+exec docker run --rm -it --init \
   "${DNS[@]}" \
   --volume /nix/store:/nix/store:ro \
   --volume /nix/var/nix/daemon-socket:/nix/var/nix/daemon-socket \
