@@ -23,12 +23,6 @@
       ];
     in
     lib.mkIf (config.axon.host.class == "desktop") {
-      # accepted: nixpkgs marks it insecure (nixpkgs#590447); drop once a fixed Rider lands
-      nixpkgs.config.permittedInsecurePackages = [
-        "rider-2026.2.4"
-        "rider-with-plugins-2026.2.4"
-      ];
-
       # installed globally, so Rider loads projects however it's started
       environment.systemPackages = [
         dotnet
