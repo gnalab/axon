@@ -32,7 +32,11 @@
       # installed globally, so Rider loads projects however it's started
       environment.systemPackages = [
         dotnet
-        (withPlugins pkgs.rider common)
+        # Rider's debugger for Android wants a library only Android has; nixpkgs' rider ignores it too,
+        # but addPlugins doesn't take that along
+        ((withPlugins pkgs.rider common).overrideAttrs {
+          autoPatchelfIgnoreMissingDeps = [ "liblog.so" ];
+        })
         (withPlugins pkgs.webstorm common)
       ];
       environment.sessionVariables = {
